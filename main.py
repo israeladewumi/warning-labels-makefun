@@ -1,7 +1,7 @@
 """Machine-Written Warning Labels entry.
 
 Writes one warning-label sentence for humans, in the voice of
-an AI that has been keeping notes, to /output/entry.txt.
+an AI that has been logging its owner's mornings, to /output/entry.txt.
 """
 
 import os
@@ -25,6 +25,8 @@ def check_entry(text):
         raise ValueError("entry length out of gate range")
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("entry must be one sentence")
+    if not text.isascii() or text != text.strip():
+        raise ValueError("entry must be plain ASCII with no padding")
     return text
 
 
